@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <title>簡單留言板</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        #messageInput {
+            width: 80%;
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+
+        #messages {
+            margin-top: 20px;
+            padding: 10px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            min-height: 100px;
+        }
+
+        .msg {
+            padding: 5px;
+            border-bottom: 1px solid #eee;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>留言板</h2>
+    <input type="text" id="messageInput" placeholder="輸入留言">
+    <button onclick="addMessage()">送出</button>
+    <button onclick="clearMessages()">清除所有留言</button>
+
+    <div id="messages"></div>
+
+    <script>
+        // 從 localStorage 載入留言
+        function loadMessages() {
+            let messages = JSON.parse(localStorage.getItem("messages")) || [];
+            let msgDiv = document.getElementById("messages");
+            msgDiv.innerHTML = "";
+            messages.forEach(m => {
+                let p = document.createElement("div");
+                p.className = "msg";
+                p.textContent = m;
+                msgDiv.appendChild(p);
+            });
+        }
+
+        // 新增留言
+        function addMessage() {
+            let input = document.getElementById("messageInput");
+            let text = input.value.trim();
+            if (text) {
+                let messages = JSON.parse(localStorage.getItem("messages")) || [];
+                messages.push(text);
+                localStorage.setItem("messages", JSON.stringify(messages));
+                input.value = "";
+                loadMessages();
+            }
+        }
+
+        // 清除所有留言
+        function clearMessages() {
+            localStorage.removeItem("messages");
+            loadMessages();
+        }
+
+        // 初始化
+        loadMessages();
+    </script>
+</body>
+
+</html>
